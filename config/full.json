@@ -1,0 +1,78 @@
+{
+    "name": "default",
+    "n_gpu": 4,
+    "module": "full",
+    "data_loader": {
+        "type": "TrainDataLoader",
+        "args": {
+            "data_dir": "data/train",
+            "batch_size": 8,
+            "shuffle": true,
+            "validation_split": 0.0,
+            "num_workers": 8
+        }
+    },
+    "model": {
+        "type": "DefaultModel",
+        "args": {
+            "norm_type": "instance",
+            "use_dropout": false
+        }
+    },
+    "loss": {
+        "type": "loss_full",
+        "args": {
+            "Lc_lambda": 0.5,
+            "Lp_lambda": 1,
+            "Lc": {
+                "l1_loss_lambda": 10,
+                "l2_loss_lambda": 100,
+                "perceptual_loss_lambda": 0.1,
+                "gradient_loss_lambda": 10
+            },
+            "Lp": {
+                "l1_loss_lambda": 10,
+                "l2_loss_lambda": 100,
+                "perceptual_loss_lambda": 0.1,
+                "gradient_loss_lambda": 10,
+                "S0_loss_lambda": 20,
+                "S12_loss_lambda": 500,
+                "S12_relative_loss_lambda": 500
+            }
+        }
+    },
+    "metrics": [
+        "psnr",
+        "ssim"
+    ],
+    "optimizer": {
+        "type": "Adam",
+        "args": {
+            "lr": 0.001,
+            "betas": [
+                0.5,
+                0.999
+            ],
+            "weight_decay": 0,
+            "amsgrad": true
+        }
+    },
+    "lr_scheduler": {
+        "type": "MultiplicativeLR",
+        "args": {
+            "lr_lambda_tag": "default"
+        }
+    },
+    "trainer": {
+        "type": "DefaultTrainer",
+        "args": {
+            "epochs": 100,
+            "save_dir": "saved_full",
+            "save_period": 10,
+            "verbosity": 2,
+            "monitor": "off",
+            "tensorboardX": true,
+            "log_dir": "saved_full/runs"
+        }
+    }
+}
