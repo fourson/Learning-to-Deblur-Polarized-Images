@@ -1,6 +1,6 @@
 # Learning to Deblur Polarized Images
 
-By [Chu Zhou](https://fourson.github.io/), Minggui Teng, Xinyu Zhou, Chao Xu, Imari Sato, [Boxin Shi](http://ci.idm.pku.edu.cn/)
+By [Chu Zhou](https://fourson.github.io/), Minggui Teng, Xinyu Zhou, Chao Xu, [Imari Sato](https://research.nii.ac.jp/pbv/), [Boxin Shi](http://ci.idm.pku.edu.cn/)
 ![Network](Network.png)
 
 [PDF](https://link.springer.com/content/pdf/10.1007/s11263-025-02459-7.pdf) | [SUPP](https://static-content.springer.com/esm/art%3A10.1007%2Fs11263-025-02459-7/MediaObjects/11263_2025_2459_MOESM1_ESM.pdf)
@@ -61,9 +61,9 @@ If you find this work helpful to your research, please cite:
   title={Learning to Deblur Polarized Images},
   author={Zhou, Chu and Teng, Minggui and Zhou, Xinyu and Xu, Chao and Sato, Imari and Shi, Boxin},
   journal={International Journal of Computer Vision},
-  volume={},
-  number={},
-  pages={},
+  volume={133},
+  number={9},
+  pages={5976--5991},
   year={2025}
 }
 ```
