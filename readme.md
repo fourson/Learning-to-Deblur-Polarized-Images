@@ -1,6 +1,6 @@
 # Learning to Deblur Polarized Images
 
-By [Chu Zhou](https://fourson.github.io/), Minggui Teng, Xinyu Zhou, Chao Xu, [Imari Sato](https://research.nii.ac.jp/pbv/), [Boxin Shi](http://ci.idm.pku.edu.cn/)
+By Chu Zhou, Minggui Teng, Xinyu Zhou, Chao Xu, Imari Sato, Boxin Shi
 ![Network](Network.png)
 
 [PDF](https://link.springer.com/content/pdf/10.1007/s11263-025-02459-7.pdf) | [SUPP](https://static-content.springer.com/esm/art%3A10.1007%2Fs11263-025-02459-7/MediaObjects/11263_2025_2459_MOESM1_ESM.pdf)
@@ -18,20 +18,30 @@ A polarization camera can capture four linear polarized images with different po
 * tqdm
 * tensorboardX (for training visualization)
 
+## Resources
+
+Download the files you need from [OneDrive](https://1drv.ms/f/c/e180bd5b5c33fc7c/IgCHgBCPXHC2RJMS9xgouWgDAQRimBzS_SCycfFx0EndJsA). All paths below are relative to the repository root.
+
+| File in OneDrive | Contents | Setup |
+| --- | --- | --- |
+| `full.pth` | Pre-trained deblurring model | Save as `checkpoint/full.pth`. |
+| `DeblurPolSourceFiles.zip` | Source images for the synthetic dataset | Extract in the repository root. |
+| `real_dataset.zip` | Real blurred images | Extract into `data/real/`. |
+
 ## Inference and visualization
-* Download the pre-trained model ([full.pth](https://1drv.ms/u/c/a7790f0fe4911ab5/EbUakeQPD3kggKdrAAAAAAABaLRdMPXzZMAlskpE3NkT4Q)) into the `checkpoint` folder
+* For inference on your own images, you only need `checkpoint/full.pth`.
 * Use `python execute/infer_full.py -r checkpoint/full.pth --data_dir <path_to_input_data> --result_dir <path_to_result_data> --data_loader_type InferDataLoader default` for inference
 * Use `notebooks/compute_pol_param.py` to obtain the DoP, AoP, and S0 from the output polarized images
 * Use `notebooks/visualize_dop.py`, `notebooks/visualize_aop.py`, and `notebooks/visualize_S0.py` to visualize the DoP, AoP, and S0
 
 ## Dataset
 * Synthetic dataset
-  * Since the whole dataset is too large, we only provide the [source files](https://1drv.ms/u/c/a7790f0fe4911ab5/EbUakeQPD3kggKdtAAAAAAABhhVr8_5mSTwfgMqjzJU9HA)
-  * Download and unzip
-  * Run `python scripts/make_dataset_for_train.py` and `python scripts/make_dataset_for_test.py` to make the dataset on your own
+  * We provide the source images in `DeblurPolSourceFiles.zip`. Extract the archive in the repository root, then run the following commands from that directory to generate the synthetic training and test sets.
+  ```bash
+  (cd scripts && PYTHONPATH=.. python make_dataset_for_train.py && PYTHONPATH=.. python make_dataset_for_test.py)
+  ```
 * Real dataset
-  * Download the [files](https://1drv.ms/u/c/a7790f0fe4911ab5/EbUakeQPD3kggKduAAAAAAABxOSsog2pvBgTfCoeiENOkw)
-  * Unzip into `data/real`
+  * Extract `real_dataset.zip` into `data/real/` so that the four image directories are `data/real/B1/` through `data/real/B4/`.
 
 ## Training
 * Train the first stage (unpolarized image estimator) and second stage (polarized image reconstructor) independently:
@@ -56,14 +66,14 @@ A polarization camera can capture four linear polarized images with different po
 
 ## Citation
 If you find this work helpful to your research, please cite:
-```
+```bibtex
 @article{zhou2025learning,
-  title={Learning to Deblur Polarized Images},
-  author={Zhou, Chu and Teng, Minggui and Zhou, Xinyu and Xu, Chao and Sato, Imari and Shi, Boxin},
-  journal={International Journal of Computer Vision},
-  volume={133},
-  number={9},
-  pages={5976--5991},
-  year={2025}
+  title = {Learning to Deblur Polarized Images},
+  author = {Zhou, Chu and Teng, Minggui and Zhou, Xinyu and Xu, Chao and Sato, Imari and Shi, Boxin},
+  journal = {International Journal of Computer Vision},
+  volume = {133},
+  number = {9},
+  pages = {5976--5991},
+  year = {2025}
 }
 ```
